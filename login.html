@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Community | Login / Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skyLight: '#8ECAE6',
+            sky: '#219EBC',
+            deepBlue: '#023047',
+            gold: '#FFB703',
+            orange: '#FB8500',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-skyLight flex items-center justify-center min-h-screen font-sans">
+
+  <div class="bg-white shadow-lg rounded-lg w-full max-w-4xl flex overflow-hidden">
+    <!-- Left Panel -->
+    <div class="hidden md:flex flex-col justify-center items-center bg-sky text-white w-1/2 p-8">
+      <h2 class="text-3xl font-bold mb-4">Welcome to Student Community</h2>
+      <p class="text-center text-sm opacity-90 mb-6">
+        Connect with your school’s chat group and join the global community.
+      </p>
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+           alt="Community" class="w-40 h-40">
+    </div>
+
+    <!-- Right Panel -->
+    <div class="flex-1 p-8">
+      <!-- Tabs -->
+      <div class="flex justify-center mb-8">
+        <button id="loginTab" class="w-1/2 py-2 font-semibold text-deepBlue border-b-4 border-gold">Login</button>
+        <button id="signupTab" class="w-1/2 py-2 font-semibold text-gray-500 border-b-4 border-transparent hover:text-deepBlue">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <input type="email" placeholder="Email Address" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <input type="password" placeholder="Password" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <button class="w-full bg-orange text-white p-3 rounded hover:bg-gold transition">Login</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="space-y-4 hidden">
+        <input type="text" placeholder="Full Name" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <input type="text" placeholder="School Name" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <input type="email" placeholder="Email Address" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <input type="password" placeholder="Password" class="w-full border border-gray-300 p-3 rounded focus:outline-none focus:border-sky">
+        <button class="w-full bg-orange text-white p-3 rounded hover:bg-gold transition">Sign Up</button>
+      </form>
+
+      <!-- Footer -->
+      <p class="text-sm text-center mt-6 text-gray-500">
+        By continuing, you agree to our <a href="#" class="text-sky hover:underline">Terms & Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+
+    loginTab.addEventListener('click', () => {
+      loginTab.classList.add('text-deepBlue', 'border-gold');
+      loginTab.classList.remove('text-gray-500', 'border-transparent');
+      signupTab.classList.remove('text-deepBlue', 'border-gold');
+      signupTab.classList.add('text-gray-500', 'border-transparent');
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+    });
+
+    signupTab.addEventListener('click', () => {
+      signupTab.classList.add('text-deepBlue', 'border-gold');
+      signupTab.classList.remove('text-gray-500', 'border-transparent');
+      loginTab.classList.remove('text-deepBlue', 'border-gold');
+      loginTab.classList.add('text-gray-500', 'border-transparent');
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+  </script>
+
+</body>
+</html>
